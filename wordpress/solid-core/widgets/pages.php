@@ -224,8 +224,8 @@ class Solid_W_Contact extends Solid_Widget {
 		$this->text( 'heading', 'Heading', 'Contact' );
 		$r = new Repeater();
 		$r->add_control( 'label', array( 'label' => 'Label', 'type' => Controls_Manager::TEXT, 'default' => 'General' ) );
-		$r->add_control( 'email', array( 'label' => 'Email', 'type' => Controls_Manager::TEXT, 'default' => 'hello@thesolidmag.com' ) );
-		$this->add_control( 'items', array( 'label' => 'Addresses', 'type' => Controls_Manager::REPEATER, 'fields' => $r->get_controls(), 'title_field' => '{{{ label }}}', 'default' => array( array( 'label' => 'General', 'email' => 'hello@thesolidmag.com' ) ) ) );
+		$r->add_control( 'email', array( 'label' => 'Email', 'type' => Controls_Manager::TEXT, 'default' => 'info@thesolidmag.com' ) );
+		$this->add_control( 'items', array( 'label' => 'Addresses', 'type' => Controls_Manager::REPEATER, 'fields' => $r->get_controls(), 'title_field' => '{{{ label }}}', 'default' => array( array( 'label' => 'General', 'email' => 'info@thesolidmag.com' ) ) ) );
 		$this->end_controls_section();
 	}
 
