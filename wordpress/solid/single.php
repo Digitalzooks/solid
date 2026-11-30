@@ -29,7 +29,17 @@ while ( have_posts() ) :
 <h1 class="art__t"><?php echo solid_e( get_the_title() ); ?></h1><p class="art__dek"><?php echo solid_e( solid_dek( $p ) ); ?></p>
 <div class="byline"><span class="byline__av"><?php echo solid_img( $wimg, 'thumbnail', '' ); // phpcs:ignore ?></span><div class="byline__who"><?php echo $wurl ? '<a href="' . esc_url( $wurl ) . '">By ' . solid_e( $wname ) . '</a>' : '<span>By ' . solid_e( $wname ) . '</span>'; // phpcs:ignore ?><span><?php echo solid_e( $wrole ? $wrole . ' · ' : '' ) . esc_html( get_the_date( 'j M Y' ) ) . ' · ' . (int) solid_mins( $p ); ?> min read</span></div><?php echo $share; // phpcs:ignore ?></div></div></header>
 <figure class="art__fig"><?php echo solid_thumb( $p, 'solid-hero', '', true ); // phpcs:ignore ?><figcaption><?php echo solid_e( $caption ? $caption : 'Photograph for SOLID' ); ?></figcaption></figure>
-<div class="art__body prose"><?php the_content(); ?></div>
+<div class="art__body prose"><?php
+	$ev = solid_event( $p );
+	if ( $ev ) {
+		echo '<aside class="evt" aria-label="Event details">'
+			. ( $ev['date'] ? '<div class="evt__i"><span class="kicker">Date</span><b>' . esc_html( mysql2date( 'l, j F Y', $ev['date'] ) ) . '</b></div>' : '' )
+			. ( $ev['venue'] ? '<div class="evt__i"><span class="kicker">Venue</span><b>' . solid_e( $ev['venue'] ) . '</b></div>' : '' )
+			. ( $ev['url'] ? '<a class="btn btn--red" href="' . esc_url( $ev['url'] ) . '" target="_blank" rel="noopener">Event details ' . solid_icon( 'arrow' ) . '</a>' : '' ) // phpcs:ignore
+			. '</aside>';
+	}
+	the_content();
+	?></div>
 <footer class="art__foot"><ul class="chips"><li><a href="<?php echo esc_url( get_term_link( $sec ) ); ?>"><?php echo solid_e( $sec->name ); ?></a></li><?php if ( $sub && $sub->parent ) : ?><li><a href="<?php echo esc_url( solid_sub_link( $sub ) ); ?>"><?php echo solid_e( $sub->name ); ?></a></li><?php endif; ?><?php if ( $men && $sec->term_id !== $men->term_id ) : ?><li><a href="<?php echo esc_url( get_term_link( $men ) ); ?>"><?php echo solid_e( $men->name ); ?></a></li><?php endif; ?></ul>
 <div class="authorbox"><span class="byline__av"><?php echo solid_img( $wimg, 'thumbnail', '' ); // phpcs:ignore ?></span><div><p class="kicker">Written by</p><h3><?php echo $wurl ? '<a href="' . esc_url( $wurl ) . '">' . solid_e( $wname ) . '</a>' : solid_e( $wname ); // phpcs:ignore ?></h3><p><?php echo solid_e( $writer && $writer->post_excerpt ? $writer->post_excerpt : ( $wrole ? $wrole . ' at SOLID. ' : '' ) . 'Writes about ambition, work and the business of living well.' ); ?></p></div></div></footer>
 </article>

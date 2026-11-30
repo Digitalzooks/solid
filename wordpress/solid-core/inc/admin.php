@@ -12,6 +12,9 @@ function solid_core_fields() {
 			'fields' => array(
 				'solid_writer' => array( 'Writer', 'writer' ),
 				'solid_mins'   => array( 'Reading time (minutes). Leave empty to calculate it.', 'number' ),
+				'solid_event_date'  => array( 'Event date (Events stories only)', 'date' ),
+				'solid_event_venue' => array( 'Event venue, e.g. Eko Hotel, Lagos', 'text' ),
+				'solid_event_url'   => array( 'Event link (tickets, registration or event page)', 'url' ),
 			),
 		),
 		'solid_writer'       => array(
@@ -71,7 +74,7 @@ function solid_core_render_box( $post, $box ) {
 		echo '</p>';
 	}
 	if ( 'post' === $post->post_type ) {
-		echo '<p class="description">Put each story in one topic (a sub-category of its section). The excerpt is used as the standfirst.</p>';
+		echo '<p class="description">Put each story in one topic (a sub-category of its section). The excerpt is used as the standfirst. Fill in the event fields only for stories in Events.</p>';
 	}
 }
 

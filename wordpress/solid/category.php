@@ -21,12 +21,15 @@ echo solid_phead( // phpcs:ignore
 		'crumb' => solid_e( $sec->name ),
 		'title' => solid_e( $sec->name ),
 		'lede'  => solid_e( trim( $line . ' ' . $sec->description ) ),
-		'extra' => $filter,
+		'extra' => $subs ? $filter : '',
 	)
 );
 $more = solid_latest( array( 'category__not_in' => array( $sec->term_id ), 'posts_per_page' => 4 ) );
 ?>
 <div data-filter-scope><p class="wrap filter-note" data-filter-note aria-live="polite"></p>
+<?php if ( ! $lead ) : ?>
+<section class="wrap pblock filter-empty"><p>There are no <?php echo solid_e( $sec->name ); ?> stories yet. Check back soon.</p><a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/' ) ); ?>">Back to the homepage <?php echo solid_icon( 'arrow' ); // phpcs:ignore ?></a></section>
+<?php endif; ?>
 <?php if ( $lead ) : ?>
 <section class="wrap pblock" data-filter-group><?php echo solid_card( $lead, 'lead', array( 'eager' => true ) ); // phpcs:ignore ?></section>
 <?php endif; ?>

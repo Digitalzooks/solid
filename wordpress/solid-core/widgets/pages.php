@@ -180,6 +180,11 @@ class Solid_W_People extends Solid_Widget {
 		$people = 'solid_writer' === $s['source']
 			? get_posts( array( 'post_type' => 'solid_writer', 'posts_per_page' => $n, 'orderby' => array( 'menu_order' => 'ASC', 'date' => 'ASC' ), 'no_found_rows' => true ) )
 			: solid_core_honourees( $n );
+		// A single person (e.g. the Editor-in-Chief) gets a feature layout instead of a lone grid cell.
+		if ( 1 === count( $people ) ) {
+			echo '<section class="wrap pblock split"><div>' . $this->head( $s ) . '</div>' . solid_person_lead( $people[0] ) . '</section>'; // phpcs:ignore
+			return;
+		}
 		echo '<section class="wrap pblock">' . $this->head( $s ) . '<div class="grid grid-4">'; // phpcs:ignore
 		foreach ( $people as $p ) {
 			echo solid_person( $p ); // phpcs:ignore

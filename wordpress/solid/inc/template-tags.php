@@ -248,6 +248,11 @@ function solid_card( $post, $v = 'std', $o = array() ) {
 	$h .= '<div class="card__body"><a class="kicker" href="' . esc_url( get_term_link( $sec ) ) . '">' . solid_e( $kick ) . '</a>' . "\n";
 	$h .= '<h3 class="card__title"><a href="' . esc_url( $url ) . '">' . solid_e( get_the_title( $post ) ) . '</a></h3>' . "\n";
 	$h .= $dek ? '<p class="card__dek">' . solid_e( solid_dek( $post ) ) . '</p>' . "\n" : '';
+	$ev  = solid_event( $post );
+	if ( $ev && ( $ev['date'] || $ev['venue'] ) ) {
+		$h .= '<p class="meta">' . ( $ev['date'] ? '<span>' . esc_html( mysql2date( 'j M Y', $ev['date'] ) ) . '</span>' : '' ) . ( $ev['venue'] ? '<span>' . solid_e( $ev['venue'] ) . '</span>' : '' ) . '</p></div></article>';
+		return $h;
+	}
 	$h .= '<p class="meta">' . ( $meta ? '<span>By ' . solid_e( solid_writer_name( $post ) ) . '</span>' : '' ) . solid_date( $post ) . ( $meta ? '<span>' . solid_mins( $post ) . ' min read</span>' : '' ) . '</p></div></article>';
 	return $h;
 }
@@ -290,6 +295,33 @@ function solid_person( $p ) {
 	$writer = 'solid_writer' === $p->post_type;
 	$name   = $writer ? '<a href="' . esc_url( get_permalink( $p ) ) . '">' . solid_e( $p->post_title ) . '</a>' : solid_e( $p->post_title );
 	return '<article class="person"><div class="person__media">' . solid_thumb( $p, 'large', '' ) . '</div><div class="person__body"><span class="kicker">' . solid_e( $cat ? $cat : $role ) . '</span><h3 class="person__name">' . $name . '</h3>' . ( $cat ? '<p class="person__role">' . solid_e( $role ) . '</p>' : '' ) . '</div></article>';
+}
+
+/** One person shown large: portrait, role, name, short bio and a link to their page. */
+function solid_person_lead( $p ) {
+	$p      = get_post( $p );
+	$writer = 'solid_writer' === $p->post_type;
+	$role   = (string) get_post_meta( $p->ID, 'solid_role', true );
+	$url    = $writer ? get_permalink( $p ) : '';
+	$bio    = $p->post_excerpt && trim( $p->post_excerpt ) !== $role . ' at SOLID.' ? $p->post_excerpt : '';
+	$name   = $url ? '<a href="' . esc_url( $url ) . '">' . solid_e( $p->post_title ) . '</a>' : solid_e( $p->post_title );
+	return '<article class="person person--lead"><div class="person__media">' . solid_thumb( $p, 'large', $p->post_title ) . '</div><div class="person__body">'
+		. ( $role ? '<span class="kicker">' . solid_e( $role ) . '</span>' : '' )
+		. '<h3 class="person__name">' . $name . '</h3>'
+		. ( $bio ? '<p class="person__bio">' . solid_e( $bio ) . '</p>' : '' )
+		. ( $url ? '<a class="more" href="' . esc_url( $url ) . '">View profile ' . solid_icon( 'arrow' ) . '</a>' : '' )
+		. '</div></article>';
+}
+
+/** Event details saved on a story (Events section): date, venue and link. Empty array when there are none. */
+function solid_event( $post ) {
+	$id = get_post( $post )->ID;
+	$e  = array(
+		'date'  => (string) get_post_meta( $id, 'solid_event_date', true ),
+		'venue' => (string) get_post_meta( $id, 'solid_event_venue', true ),
+		'url'   => (string) get_post_meta( $id, 'solid_event_url', true ),
+	);
+	return array_filter( $e ) ? $e : array();
 }
 
 /** The newsletter sign-up band. Marks the page so the mobile menu can link to it. */
@@ -369,7 +401,7 @@ function solid_franchises() {
 
 function solid_company() {
 	return array(
-		array( 'slug' => 'about', 'name' => 'About SOLID', 'subs' => array( 'Our Story', 'Mission & Vision', 'Editorial Team', 'Editorial Policy', 'Contact' ) ),
+		array( 'slug' => 'about', 'name' => 'About SOLID', 'subs' => array( 'Our Story', 'Mission & Vision', 'Editor-in-Chief', 'Editorial Policy', 'Contact' ) ),
 		array( 'slug' => 'advertise', 'name' => 'Advertise with SOLID', 'subs' => array( 'Media Kit', 'Advertising Opportunities', 'Brand Partnerships', 'Sponsored Content Enquiries' ) ),
 	);
 }
@@ -457,7 +489,7 @@ function solid_footer() {
 	$h .= '<div class="foot__top"><div class="foot__brand">' . solid_logo() . '<p>' . solid_e( get_theme_mod( 'solid_footer_text', 'The magazine for Nigerian men who want more — in business, in life and in themselves.' ) ) . '</p>' . solid_social() . '</div>' . "\n";
 	$h .= '<nav class="foot__cols" aria-label="Footer">' . "\n";
 	$h .= $col( 'Sections', array_slice( $secs, 0, 5 ) ) . "\n" . $col( '&nbsp;', array_slice( $secs, 5 ) ) . "\n" . $col( 'Franchises', $fr ) . "\n";
-	$h .= $col( 'SOLID', array( array( 'Our Story', solid_page_url( 'about' ) ), array( 'Editorial Team', solid_page_url( 'about', 'editorial-team' ) ), array( 'Advertise', solid_page_url( 'advertise' ) ), array( 'Media Kit', solid_page_url( 'advertise', 'media-kit' ) ), array( 'Contact', solid_page_url( 'about', 'contact' ) ) ) ) . "\n";
+	$h .= $col( 'SOLID', array( array( 'Our Story', solid_page_url( 'about' ) ), array( 'Editor-in-Chief', solid_page_url( 'about', 'editor-in-chief' ) ), array( 'Advertise', solid_page_url( 'advertise' ) ), array( 'Media Kit', solid_page_url( 'advertise', 'media-kit' ) ), array( 'Contact', solid_page_url( 'about', 'contact' ) ) ) ) . "\n";
 	$h .= '</nav></div>' . "\n";
 	$h .= '<div class="foot__bot"><span>© ' . esc_html( wp_date( 'Y' ) ) . ' SOLID Magazine. All rights reserved.</span><ul class="foot__legal">';
 	foreach ( solid_legal() as $l ) {

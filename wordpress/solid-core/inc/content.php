@@ -44,7 +44,7 @@ function solid_core_register_types() {
 	);
 
 	$meta = array(
-		'post'               => array( 'solid_mins' => 'integer', 'solid_writer' => 'integer' ),
+		'post'               => array( 'solid_mins' => 'integer', 'solid_writer' => 'integer', 'solid_event_date' => 'string', 'solid_event_venue' => 'string', 'solid_event_url' => 'string' ),
 		'solid_writer'       => array( 'solid_role' => 'string' ),
 		'solid_conversation' => array( 'solid_guest' => 'string', 'solid_role' => 'string', 'solid_kind' => 'string', 'solid_length' => 'string', 'solid_episode' => 'string', 'solid_url' => 'string' ),
 		'solid_honouree'     => array( 'solid_role' => 'string', 'solid_category' => 'string' ),
