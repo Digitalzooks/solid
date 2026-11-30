@@ -224,8 +224,8 @@ class Solid_W_Contact extends Solid_Widget {
 		$this->text( 'heading', 'Heading', 'Contact' );
 		$r = new Repeater();
 		$r->add_control( 'label', array( 'label' => 'Label', 'type' => Controls_Manager::TEXT, 'default' => 'General' ) );
-		$r->add_control( 'email', array( 'label' => 'Email', 'type' => Controls_Manager::TEXT, 'default' => 'hello@solidng.com' ) );
-		$this->add_control( 'items', array( 'label' => 'Addresses', 'type' => Controls_Manager::REPEATER, 'fields' => $r->get_controls(), 'title_field' => '{{{ label }}}', 'default' => array( array( 'label' => 'General', 'email' => 'hello@solidng.com' ) ) ) );
+		$r->add_control( 'email', array( 'label' => 'Email', 'type' => Controls_Manager::TEXT, 'default' => 'hello@thesolidmag.com' ) );
+		$this->add_control( 'items', array( 'label' => 'Addresses', 'type' => Controls_Manager::REPEATER, 'fields' => $r->get_controls(), 'title_field' => '{{{ label }}}', 'default' => array( array( 'label' => 'General', 'email' => 'hello@thesolidmag.com' ) ) ) );
 		$this->end_controls_section();
 	}
 
@@ -300,7 +300,7 @@ class Solid_W_Enquiry extends Solid_Widget {
 		$this->start();
 		$this->text( 'heading', 'Heading', 'Partner with SOLID today' );
 		$this->text( 'text', 'Text', 'Let’s create impact together. Tell us about your brand and our partnerships team will be in touch.', 'TEXTAREA' );
-		$this->text( 'email', 'Email address', 'partnerships@solidng.com' );
+		$this->text( 'email', 'Email address', 'partnerships@thesolidmag.com' );
 		$this->text( 'options', 'Interest options (one per line)', "Display advertising\nSponsored content\nBrand partnership\nNewsletter sponsorship\nEvents", 'TEXTAREA' );
 		$this->text( 'button', 'Button text', 'Request the media kit' );
 		$this->choice( 'form', 'Fluent Form', solid_ff_options( 'Site default (Customise → Newsletter and enquiry forms)' ), '' );

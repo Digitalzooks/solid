@@ -345,7 +345,7 @@ function solid_core_import_pages( $seed ) {
 			solid_core_w( 'solid-statements', array( 'items' => array( array( 'label' => 'Mission', 'text' => 'To equip Nigerian men with the ideas, examples and tools to build lives of substance.' ), array( 'label' => 'Vision', 'text' => 'A generation of men known for what they build, how they lead and who they lift.' ) ) ), 'mission-and-vision' ),
 			solid_core_w( 'solid-people', array( 'heading' => 'Editorial team', 'link_label' => '', 'source' => 'solid_writer' ), 'editorial-team' ),
 			solid_core_w( 'solid-text', array( 'heading' => 'Editorial policy', 'content' => '<p>Our journalism is independent. Advertisers and partners have no influence over editorial coverage, and sponsored content is always clearly labelled. When we get something wrong, we correct it promptly and transparently.</p><p><a href="/editorial-policy/">Read the full editorial policy</a> · <a href="/corrections-policy/">Corrections policy</a></p>' ), 'editorial-policy' ),
-			solid_core_w( 'solid-contact', array( 'heading' => 'Contact', 'items' => array( array( 'label' => 'Editorial', 'email' => 'editorial@solidng.com' ), array( 'label' => 'Partnerships', 'email' => 'partnerships@solidng.com' ), array( 'label' => 'General', 'email' => 'hello@solidng.com' ) ) ), 'contact' ),
+			solid_core_w( 'solid-contact', array( 'heading' => 'Contact', 'items' => array( array( 'label' => 'Editorial', 'email' => 'editorial@thesolidmag.com' ), array( 'label' => 'Partnerships', 'email' => 'partnerships@thesolidmag.com' ), array( 'label' => 'General', 'email' => 'hello@thesolidmag.com' ) ) ), 'contact' ),
 		)
 	);
 
