@@ -89,7 +89,7 @@ function footer(c) {
 <nav class="foot__cols" aria-label="Footer">
 ${col('Sections', D.SECTIONS.slice(0, 5).map((s) => [s.name, u.sec(c, s.slug)]))}
 ${col('&nbsp;', D.SECTIONS.slice(5).map((s) => [s.name, u.sec(c, s.slug)]))}
-${col('Franchises', [...D.FRANCHISES.map((s) => [s.name, u.sec(c, s.slug)]), ['Cover Stories', u.sub(c, 'solid-men', 'Cover Stories')], ['Men to Watch', u.sub(c, 'solid-men', 'Men to Watch')], ['Search', `${c.root}search/`]])}
+${col('Franchises', [...D.FRANCHISES.filter((s) => !s.soon).map((s) => [s.name, u.sec(c, s.slug)]), ['Cover Stories', u.sub(c, 'solid-men', 'Cover Stories')], ['Men to Watch', u.sub(c, 'solid-men', 'Men to Watch')], ['Search', `${c.root}search/`]])}
 ${col('SOLID', [['Our Story', `${c.root}about/`], ['Editorial Team', `${c.root}about/#editorial-team`], ['Advertise', `${c.root}advertise/`], ['Media Kit', `${c.root}advertise/#media-kit`], ['Contact', `${c.root}about/#contact`]])}
 </nav></div>
 <div class="foot__bot"><span>© 2026 SOLID Magazine. All rights reserved.</span><ul class="foot__legal">${D.LEGAL.map((l) => `<li><a href="${c.root}${l.slug}/">${l.name}</a></li>`).join('')}</ul><span class="foot__tag">#SOLIDMen</span></div>

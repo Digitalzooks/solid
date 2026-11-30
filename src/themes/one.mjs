@@ -8,7 +8,7 @@ const header = (c) => `<div class="top"><div class="wrap top__in"><span>Monday, 
 ${logo(c, true)}
 <div class="mast__r">${themeToggle()}<a class="btn btn--red" href="#newsletter">Subscribe</a></div>
 </div></header>
-<nav class="nav" aria-label="Sections"><div class="wrap nav__in"><a class="nav__logo" href="${c.root}" aria-hidden="true" tabindex="-1">${logoSvg()}</a><ul class="nav__l">${navItems(c, [...D.SECTIONS, { slug: 'the-solid-100', name: 'The SOLID 100' }, { slug: 'conversations', name: 'Conversations' }])}</ul></div></nav>`;
+<nav class="nav" aria-label="Sections"><div class="wrap nav__in"><a class="nav__logo" href="${c.root}" aria-hidden="true" tabindex="-1">${logoSvg()}</a><ul class="nav__l">${navItems(c, [...D.SECTIONS, { slug: 'the-solid-100', name: 'The SOLID 100' }])}</ul></div></nav>`;
 
 function home(c) {
   const q = (sec, n = 0) => D.bySection(sec)[n];
@@ -16,7 +16,6 @@ function home(c) {
   const latest = D.byDate([q('business'), q('wealth'), q('health'), q('lifestyle'), q('leadership'), q('culture')]);
   const trending = [q('wealth', 1), q('health', 3), q('lifestyle', 1), q('mind'), q('business', 4)];
   const men = D.bySection('solid-men').slice(1, 5);
-  const [cv, ...eps] = D.CONVERSATIONS;
   const col = (slug) => {
     const s = D.section(slug), list = D.bySection(slug);
     return `<div class="gcol"><a class="gcol__h" href="${u.sec(c, slug)}"><span>${s.name}</span>${icon.arrow}</a>${card(c, list[0], 'std')}<ul class="gcol__l">${list.slice(1, 3).map((x) => `<li><a href="${u.story(c, x)}">${esc(x.title)}</a></li>`).join('')}</ul></div>`;
@@ -47,10 +46,6 @@ function home(c) {
 
 <section class="growth"><div class="wrap" data-reveal>${secHead('Growth &amp; Development', '', '', 'Mind · Leadership · Wealth · Health')}
 <div class="growth__g">${['mind', 'leadership', 'wealth', 'health'].map(col).join('')}</div></div></section>
-
-<section class="wrap blk" data-reveal>${secHead('SOLID Conversations', `${c.root}conversations/`, 'All episodes')}
-<div class="convo"><a class="convo__main" href="${c.root}conversations/">${pic(cv.img, 1280, 800)}<span class="play">${icon.play}</span><span class="convo__txt"><span class="kicker">${cv.kind} · Ep. ${cv.ep} · ${cv.len}</span><b>${esc(cv.title)}</b><span>with ${esc(cv.guest)}</span></span></a>
-<ol class="convo__l">${eps.map((v) => `<li><a href="${c.root}conversations/"><span class="convo__ep">Ep. ${v.ep}</span><span class="convo__b"><span class="kicker">${v.kind}</span><b>${esc(v.title)}</b><span>with ${esc(v.guest)} · ${v.len}</span></span><span class="convo__ic">${v.kind.startsWith('Podcast') ? icon.mic : icon.play}</span></a></li>`).join('')}</ol></div></section>
 
 <section class="s100"><div class="wrap s100__in"><div class="s100__copy" data-reveal><p class="kicker">The annual recognition</p><h2 class="s100__t">The SOLID <i>100</i></h2><p>One hundred Nigerian men whose work, character and influence are setting the standard for a generation.</p><a class="btn" href="${c.root}the-solid-100/">Explore the list ${icon.arrow}</a></div>
 <div class="s100__faces">${D.HONOUREES.map((p) => `<figure>${pic(p.img, 360, 440, '')}<figcaption>${esc(p.name)}<span>${esc(p.cat)}</span></figcaption></figure>`).join('')}</div></div></section>

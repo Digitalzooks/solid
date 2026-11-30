@@ -291,7 +291,6 @@ function solid_core_import_pages( $seed ) {
 			solid_core_w( 'solid-men' ),
 			solid_core_w( 'solid-edit', array( 'stories_source' => 'manual', 'stories_posts' => $m( 'lifestyle', 0, 1, 2, 7, 5 ) ) ),
 			solid_core_w( 'solid-growth' ),
-			solid_core_w( 'solid-conversations' ),
 			solid_core_w( 'solid-hundred' ),
 			solid_core_w( 'solid-trio' ),
 			solid_core_w( 'solid-newsletter' ),

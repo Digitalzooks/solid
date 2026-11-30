@@ -362,7 +362,8 @@ function solid_latest( $args = array() ) {
 function solid_franchises() {
 	return array(
 		array( 'slug' => 'the-solid-100', 'name' => 'The SOLID 100', 'subs' => array( 'About the Recognition', 'Recognition Categories', 'Selection Criteria', 'Honouree Profiles', 'Previous Editions' ) ),
-		array( 'slug' => 'conversations', 'name' => 'SOLID Conversations', 'subs' => array( 'Video Interviews', 'Podcast Episodes', 'Interview Transcripts' ) ),
+		// SOLID Conversations is coming later. To show it again, restore:
+		// array( 'slug' => 'conversations', 'name' => 'SOLID Conversations', 'subs' => array( 'Video Interviews', 'Podcast Episodes', 'Interview Transcripts' ) ),
 	);
 }
 
@@ -407,7 +408,8 @@ function solid_nav_items() {
 	foreach ( solid_sections() as $s ) {
 		$h .= '<li class="nav__i' . ( $cur === $s->slug ? ' is-on' : '' ) . '"><a href="' . esc_url( get_term_link( $s ) ) . '">' . solid_e( $s->name ) . '</a></li>';
 	}
-	foreach ( array( array( 'the-solid-100', 'The SOLID 100' ), array( 'conversations', 'Conversations' ) ) as $p ) {
+	// SOLID Conversations is coming later: add array( 'conversations', 'Conversations' ) back here to show it.
+	foreach ( array( array( 'the-solid-100', 'The SOLID 100' ) ) as $p ) {
 		$h .= '<li class="nav__i' . ( $cur === $p[0] ? ' is-on' : '' ) . '"><a href="' . esc_url( solid_page_url( $p[0] ) ) . '">' . $p[1] . '</a></li>';
 	}
 	return $h;
