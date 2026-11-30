@@ -304,6 +304,10 @@ function solid_person_lead( $p ) {
 	$role   = (string) get_post_meta( $p->ID, 'solid_role', true );
 	$url    = $writer ? get_permalink( $p ) : '';
 	$bio    = $p->post_excerpt && trim( $p->post_excerpt ) !== $role . ' at SOLID.' ? $p->post_excerpt : '';
+	if ( ! $bio && $writer && false !== stripos( $role, 'editor-in-chief' ) ) {
+		// Shown until a bio is added in the writer's Excerpt box.
+		$bio = 'Leads SOLID’s editorial direction: the stories we commission, the voices we feature and the standards every piece is held to.';
+	}
 	$name   = $url ? '<a href="' . esc_url( $url ) . '">' . solid_e( $p->post_title ) . '</a>' : solid_e( $p->post_title );
 	return '<article class="person person--lead"><div class="person__media">' . solid_thumb( $p, 'large', $p->post_title ) . '</div><div class="person__body">'
 		. ( $role ? '<span class="kicker">' . solid_e( $role ) . '</span>' : '' )

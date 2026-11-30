@@ -244,7 +244,9 @@ a.menu__h:hover{color:var(--red)}
 .crit__n{font-family:var(--font-d);font-size:48px;line-height:1;color:var(--red)}
 .crit__i h3{font-size:24px;margin-block:14px 8px}
 .crit__i p,.opp p{font-size:15px;color:var(--ink2)}
-.mv h3{font-size:clamp(24px,2.8vw,38px);line-height:1.15;margin-top:14px}
+.mv{gap:clamp(32px,6vw,96px)}
+.mv>div{border-top:2px solid var(--ink);padding-top:22px}
+.mv h3{font-size:clamp(20px,1.85vw,26px);font-weight:500;line-height:1.38;letter-spacing:-.005em;margin-top:16px;max-width:34em;text-wrap:pretty}
 .contact{display:grid;border-top:1px solid var(--line)}
 .contact>div{display:grid;grid-template-columns:minmax(110px,160px) auto;align-items:baseline;gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
 .contact .kicker{margin:0}
@@ -611,11 +613,12 @@ body[class*="elementor-kit-"]{--widgets-spacing:0px 0px;--widgets-spacing-row:0p
 @media (max-width:640px){.ff-solid--nl fieldset,.ff-solid--enq fieldset{grid-template-columns:1fr}}
 
 /* Single person feature (About: Editor-in-Chief) */
-.person--lead{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
-.person--lead .person__body{gap:10px;padding-bottom:6px}
-.person--lead .person__name{font-size:clamp(26px,2.6vw,36px);line-height:1.1}
+.person--lead{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.person--lead .person__body{gap:12px;border-top:1px solid var(--line);padding-top:22px}
+.person--lead .person__name{font-size:clamp(30px,3.2vw,46px);line-height:1.05}
 .person__bio{color:var(--ink2);max-width:46ch;margin:0}
-.person--lead .more{margin-top:6px;align-self:flex-start}
+.person--lead .person__bio{font-size:16px;line-height:1.6;max-width:38ch}
+.person--lead .more{margin-top:10px;align-self:flex-start}
 /* Event details on an Events story */
 .evt{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;padding:20px 24px;margin:0 0 32px;border:1px solid var(--line);border-left:3px solid var(--red,#c8102e);border-radius:var(--radius);background:var(--bg2,transparent)}
 .evt__i{display:flex;flex-direction:column;gap:4px}
@@ -624,7 +627,8 @@ body[class*="elementor-kit-"]{--widgets-spacing:0px 0px;--widgets-spacing-row:0p
 .evt .btn{margin-left:auto;text-decoration:none}
 @media (max-width:560px){
   .person--lead{grid-template-columns:1fr}
-  .person--lead .person__media{max-width:280px}
+  .person--lead .person__media{max-width:300px}
+  .mv{gap:36px}
   .evt{flex-direction:column;align-items:flex-start;gap:14px}
   .evt .btn{margin-left:0}
 }
