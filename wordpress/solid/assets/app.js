@@ -29,6 +29,23 @@
   overlay('menu', '[data-menu-open]', '[data-menu-close]');
   overlay('search', '[data-search-open]', '[data-search-close]', function (el) { setTimeout(function () { var i = $('input', el); i && i.focus(); }, 60); });
 
+  // Subscribe pop-up (only on pages without the newsletter section): every link to #newsletter opens it.
+  var sub = d.getElementById('subscribe');
+  if (sub) {
+    var subLast;
+    var subOpen = function () { subLast = d.activeElement; var m = d.getElementById('menu'); if (m) m.setAttribute('aria-hidden', 'true'); sub.setAttribute('aria-hidden', 'false'); html.classList.add('has-overlay'); setTimeout(function () { var i = $('input[type=email], input.ff-el-form-control', sub); i && i.focus(); }, 80); };
+    var subClose = function () { if (sub.getAttribute('aria-hidden') === 'true') return; sub.setAttribute('aria-hidden', 'true'); html.classList.remove('has-overlay'); subLast && subLast.focus && subLast.focus(); };
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || sub.contains(a)) return;
+      if (a.getAttribute('href') === '#newsletter' || (a.hash === '#newsletter' && a.pathname === '/')) { e.preventDefault(); subOpen(); }
+    });
+    $$('[data-subscribe-close]', sub).forEach(function (b) { b.addEventListener('click', subClose); });
+    sub.addEventListener('click', function (e) { if (e.target === sub) subClose(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') subClose(); });
+    if (location.hash === '#newsletter') subOpen();
+  }
+
   // Section topic filter
   var scope = $('[data-filter-scope]'), fbar = $('[data-filter-bar]');
   if (scope && fbar) {
