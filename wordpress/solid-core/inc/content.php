@@ -35,7 +35,8 @@ function solid_core_register_types() {
 		array(
 			'labels'        => array( 'name' => 'SOLID 100', 'singular_name' => 'Honouree', 'all_items' => 'Honourees', 'add_new_item' => 'Add honouree', 'edit_item' => 'Edit honouree', 'featured_image' => 'Portrait', 'set_featured_image' => 'Set portrait' ),
 			'public'        => false,
-			'show_ui'       => true,
+			// The SOLID 100 is now a ranked list edited under SOLID 100 in the admin menu; honouree profiles are no longer shown.
+			'show_ui'       => false,
 			'show_in_rest'  => true,
 			'menu_icon'     => 'dashicons-awards',
 			'menu_position' => 8,

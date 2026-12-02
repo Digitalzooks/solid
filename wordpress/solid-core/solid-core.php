@@ -17,6 +17,7 @@ require __DIR__ . '/inc/content.php';
 require __DIR__ . '/inc/admin.php';
 require __DIR__ . '/inc/import.php';
 require __DIR__ . '/inc/forms.php';
+require __DIR__ . '/inc/hundred.php';
 
 add_action(
 	'plugins_loaded',

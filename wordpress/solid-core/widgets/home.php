@@ -268,22 +268,30 @@ class Solid_W_Hundred extends Solid_Widget {
 
 	protected function register_controls() {
 		$this->start();
-		$this->text( 'kicker', 'Small line above', 'The annual recognition' );
+		$this->text( 'kicker', 'Small line above', 'Trending now' );
 		$this->text( 'heading', 'Heading (use <i>…</i> for italics)', 'The SOLID <i>100</i>' );
-		$this->text( 'text', 'Text', 'One hundred Nigerian men whose work, character and influence are setting the standard for a generation.', 'TEXTAREA' );
-		$this->text( 'button', 'Button text', 'Explore the list' );
+		$this->text( 'text', 'Text', 'The hundred men everyone is talking about right now, drawn from Google search trends.', 'TEXTAREA' );
+		$this->text( 'button', 'Button text', 'See the full list' );
 		$this->link_control( 'link', 'Button link', '/the-solid-100/' );
-		$this->add_control( 'count', array( 'label' => 'Number of honourees', 'type' => Controls_Manager::NUMBER, 'default' => 8, 'min' => 1, 'max' => 24 ) );
+		$this->add_control( 'count', array( 'label' => 'Names to show (from the top of the list)', 'type' => Controls_Manager::NUMBER, 'default' => 10, 'min' => 1, 'max' => 20 ) );
 		$this->end_controls_section();
 	}
 
 	protected function render() {
 		$s = $this->get_settings_for_display();
-		echo '<section class="s100"><div class="wrap s100__in"><div class="s100__copy" data-reveal><p class="kicker">' . solid_e( $s['kicker'] ) . '</p><h2 class="s100__t">' . self::rich( $s['heading'] ) . '</h2><p>' . solid_e( $s['text'] ) . '</p><a class="btn" href="' . esc_url( self::url( $s['link'] ) ) . '">' . solid_e( $s['button'] ) . ' ' . solid_icon( 'arrow' ) . '</a></div>' . "\n" . '<div class="s100__faces">'; // phpcs:ignore
-		foreach ( solid_core_honourees( (int) $s['count'] ) as $p ) {
-			echo '<figure>' . solid_thumb( $p, 'large', '' ) . '<figcaption>' . solid_e( $p->post_title ) . '<span>' . solid_e( get_post_meta( $p->ID, 'solid_category', true ) ) . '</span></figcaption></figure>'; // phpcs:ignore
+		$rows = function_exists( 'solid_100_rows' ) ? array_slice( solid_100_rows(), 0, max( 1, (int) $s['count'] ) ) : array();
+		$upd  = function_exists( 'solid_100_data' ) ? solid_100_data()['updated'] : '';
+		echo '<section class="s100"><div class="wrap s100__in"><div class="s100__copy" data-reveal><p class="kicker">' . solid_e( $s['kicker'] ) . '</p><h2 class="s100__t">' . self::rich( $s['heading'] ) . '</h2><p>' . solid_e( $s['text'] ) . '</p><a class="btn" href="' . esc_url( self::url( $s['link'] ) ) . '">' . solid_e( $s['button'] ) . ' ' . solid_icon( 'arrow' ) . '</a></div>' . "\n"; // phpcs:ignore
+		if ( $rows ) {
+			echo '<div class="s100__top"><p class="s100__label">Top ' . count( $rows ) . ( $upd ? ' · ' . solid_e( $upd ) : '' ) . '</p><ol class="s100__list">'; // phpcs:ignore
+			foreach ( $rows as $i => $r ) {
+				echo '<li><span>' . sprintf( '%02d', $i + 1 ) . '</span><div><b>' . solid_e( $r['name'] ) . '</b>' . ( $r['who'] ? '<small>' . solid_e( $r['who'] ) . '</small>' : '' ) . '</div></li>'; // phpcs:ignore
+			}
+			echo '</ol></div>';
+		} else {
+			echo '<div class="s100__top s100__top--soon"><span class="s100__big" aria-hidden="true">100</span><p>The first list is coming soon.</p></div>';
 		}
-		echo '</div></div></section>';
+		echo '</div></section>';
 	}
 }
 

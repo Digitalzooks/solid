@@ -301,24 +301,9 @@ function solid_core_import_pages( $seed ) {
 		'the-solid-100',
 		'The SOLID 100',
 		array(
-			solid_core_w( 'solid-page-header', array( 'crumb' => 'The SOLID 100', 'title' => 'The SOLID <em>100</em>', 'lede' => 'An annual recognition of one hundred Nigerian men whose work, character and influence are setting the standard for a generation.', 'style' => 'phead--100', 'big' => '100' ) ),
-			solid_core_w( 'solid-text', array( 'heading' => 'About the recognition', 'content' => '<p>The SOLID 100 is not a rich list and it is not a popularity contest. It is a considered record of men doing serious work: building companies, healing patients, teaching children, making art and serving the public with distinction.</p><p>Each year our editors, guided by an independent advisory panel, select one hundred honourees across ten categories. The list is published in full, with a profile of every man on it.</p>' ), 'about-the-recognition' ),
-			solid_core_w( 'solid-numbered', array( 'heading' => 'Recognition categories', 'background' => 'band', 'items' => array_map( fn( $c ) => array( 'title' => $c ), $seed['categories100'] ) ), 'recognition-categories' ),
-			solid_core_w(
-				'solid-criteria',
-				array(
-					'heading' => 'Selection criteria',
-					'items'   => array(
-						array( 'title' => 'Achievement', 'text' => 'A sustained record of excellence in his field, measured in outcomes rather than attention.' ),
-						array( 'title' => 'Character', 'text' => 'A reputation for integrity among the people who know his work best.' ),
-						array( 'title' => 'Influence', 'text' => 'Evidence that he raises the standard for those around him and those coming after.' ),
-						array( 'title' => 'Impact', 'text' => 'A contribution that reaches beyond personal success to community and country.' ),
-					),
-				),
-				'selection-criteria'
-			),
-			solid_core_w( 'solid-people', array( 'heading' => 'Honouree profiles', 'link_label' => 'All SOLID Men', 'link' => array( 'url' => '/solid-men/' ), 'source' => 'solid_honouree' ), 'honouree-profiles' ),
-			solid_core_w( 'solid-text', array( 'heading' => 'Previous editions', 'background' => 'band', 'content' => '<p>The inaugural SOLID 100 will be published in 2027. Past editions will be archived here, with every honouree profile available to read in full.</p>', 'button' => 'Nominate a man', 'button_link' => array( 'url' => '/about/#contact' ) ), 'previous-editions' ),
+			solid_core_w( 'solid-page-header', array( 'crumb' => 'The SOLID 100', 'title' => 'The SOLID <em>100</em>', 'lede' => 'The hundred men everyone is talking about right now, drawn from Google search trends.', 'style' => 'phead--100', 'big' => '100', 'chips' => solid_core_chips( array( 'How the List Works', 'The List' ) ) ) ),
+			solid_core_w( 'solid-text', array( 'heading' => 'How the list works', 'content' => '<p>The SOLID 100 follows the men people are searching for most. The list starts with Google search trends, and each entry tells you who he is and why he is in the conversation.</p><p>A place on the list reflects public interest, not an endorsement by SOLID. We refresh the list regularly, and the date of the latest update is shown above it.</p>' ), 'how-the-list-works' ),
+			solid_core_w( 'solid-hundred-list', array( 'heading' => 'The list' ), 'the-list' ),
 			solid_core_w( 'solid-newsletter' ),
 		)
 	);

@@ -193,6 +193,47 @@ class Solid_W_People extends Solid_Widget {
 	}
 }
 
+/* ───────── The SOLID 100 ranked list (edited under SOLID 100 in the admin menu) ───────── */
+class Solid_W_Hundred_List extends Solid_Widget {
+	protected $icon = 'number-field';
+	public function get_name() { return 'solid-hundred-list'; }
+	public function get_title() { return 'SOLID 100 List'; }
+
+	protected function register_controls() {
+		$this->start();
+		$this->text( 'heading', 'Heading', 'The list' );
+		$this->text( 'top_heading', 'Top 10 label', 'The Top 10' );
+		$this->text( 'rest_heading', 'Label for 11 to 100', 'The rest of the 100' );
+		$this->text( 'empty', 'Shown before the list is added', 'The first SOLID 100 list is coming soon. Sign up to the newsletter below to be the first to see it.', 'TEXTAREA' );
+		$this->add_control( 'note', array( 'type' => Controls_Manager::RAW_HTML, 'raw' => 'The names are edited under <b>SOLID 100</b> in the WordPress admin menu.' ) );
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$s    = $this->get_settings_for_display();
+		$rows = function_exists( 'solid_100_rows' ) ? solid_100_rows() : array();
+		$upd  = function_exists( 'solid_100_data' ) ? solid_100_data()['updated'] : '';
+		echo '<section class="wrap pblock t100wrap">' . solid_sec_head( self::rich( $s['heading'] ), '', '', $upd ? 'Updated ' . solid_e( $upd ) : '' ); // phpcs:ignore
+		if ( ! $rows ) {
+			echo '<p class="t100__empty">' . solid_e( $s['empty'] ) . '</p></section>'; // phpcs:ignore
+			return;
+		}
+		echo '<p class="kicker t100__label">' . solid_e( $s['top_heading'] ) . '</p><ol class="t100 t100--top">'; // phpcs:ignore
+		foreach ( array_slice( $rows, 0, 10 ) as $i => $r ) {
+			echo solid_100_item( $r, $i + 1, true ); // phpcs:ignore
+		}
+		echo '</ol>';
+		if ( count( $rows ) > 10 ) {
+			echo '<p class="kicker t100__label">' . solid_e( $s['rest_heading'] ) . '</p><ol class="t100 t100--rest" start="11">'; // phpcs:ignore
+			foreach ( array_slice( $rows, 10 ) as $i => $r ) {
+				echo solid_100_item( $r, $i + 11 ); // phpcs:ignore
+			}
+			echo '</ol>';
+		}
+		echo '</section>';
+	}
+}
+
 /* ───────── Two statements (Mission & Vision) ───────── */
 class Solid_W_Statements extends Solid_Widget {
 	protected $icon = 'blockquote';

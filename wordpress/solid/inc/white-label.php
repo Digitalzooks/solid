@@ -163,14 +163,13 @@ add_action(
 
 		$posts   = wp_count_posts( 'post' );
 		$writers = wp_count_posts( 'solid_writer' );
-		$hon     = wp_count_posts( 'solid_honouree' );
 		$conv    = wp_count_posts( 'solid_conversation' );
 		$stats   = array(
 			array( 'Published stories', (int) $posts->publish, admin_url( 'edit.php?post_status=publish' ) ),
 			array( 'Drafts and pending', (int) $posts->draft + (int) $posts->pending, admin_url( 'edit.php?post_status=draft' ) ),
 			array( 'Writers', (int) $writers->publish, admin_url( 'edit.php?post_type=solid_writer' ) ),
 			array( 'Conversations', (int) $conv->publish, admin_url( 'edit.php?post_type=solid_conversation' ) ),
-			array( 'SOLID 100', (int) $hon->publish, admin_url( 'edit.php?post_type=solid_honouree' ) ),
+			array( 'SOLID 100', function_exists( 'solid_100_rows' ) ? count( solid_100_rows() ) : 0, admin_url( 'admin.php?page=solid-100' ) ),
 		);
 
 		$actions = array(
