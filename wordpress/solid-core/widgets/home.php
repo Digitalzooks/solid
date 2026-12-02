@@ -270,7 +270,7 @@ class Solid_W_Hundred extends Solid_Widget {
 		$this->start();
 		$this->text( 'kicker', 'Small line above', 'Trending now' );
 		$this->text( 'heading', 'Heading (use <i>…</i> for italics)', 'The SOLID <i>100</i>' );
-		$this->text( 'text', 'Text', 'The hundred men everyone is talking about right now, drawn from Google search trends.', 'TEXTAREA' );
+		$this->text( 'text', 'Text', 'The hundred men everyone is talking about right now.', 'TEXTAREA' );
 		$this->text( 'button', 'Button text', 'See the full list' );
 		$this->link_control( 'link', 'Button link', '/the-solid-100/' );
 		$this->add_control( 'count', array( 'label' => 'Names to show (from the top of the list)', 'type' => Controls_Manager::NUMBER, 'default' => 10, 'min' => 1, 'max' => 20 ) );

@@ -301,8 +301,7 @@ function solid_core_import_pages( $seed ) {
 		'the-solid-100',
 		'The SOLID 100',
 		array(
-			solid_core_w( 'solid-page-header', array( 'crumb' => 'The SOLID 100', 'title' => 'The SOLID <em>100</em>', 'lede' => 'The hundred men everyone is talking about right now, drawn from Google search trends.', 'style' => 'phead--100', 'big' => '100', 'chips' => solid_core_chips( array( 'How the List Works', 'The List' ) ) ) ),
-			solid_core_w( 'solid-text', array( 'heading' => 'How the list works', 'content' => '<p>The SOLID 100 follows the men people are searching for most. The list starts with Google search trends, and each entry tells you who he is and why he is in the conversation.</p><p>A place on the list reflects public interest, not an endorsement by SOLID. We refresh the list regularly, and the date of the latest update is shown above it.</p>' ), 'how-the-list-works' ),
+			solid_core_w( 'solid-page-header', array( 'crumb' => 'The SOLID 100', 'title' => 'The SOLID <em>100</em>', 'lede' => 'The hundred men everyone is talking about right now.', 'style' => 'phead--100', 'big' => '100', 'chips' => array() ) ),
 			solid_core_w( 'solid-hundred-list', array( 'heading' => 'The list' ), 'the-list' ),
 			solid_core_w( 'solid-newsletter' ),
 		)

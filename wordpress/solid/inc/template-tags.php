@@ -397,7 +397,7 @@ function solid_latest( $args = array() ) {
 
 function solid_franchises() {
 	return array(
-		array( 'slug' => 'the-solid-100', 'name' => 'The SOLID 100', 'subs' => array( 'How the List Works', 'The List' ) ),
+		array( 'slug' => 'the-solid-100', 'name' => 'The SOLID 100', 'subs' => array( 'The List' ) ),
 		// SOLID Conversations is coming later. To show it again, restore:
 		// array( 'slug' => 'conversations', 'name' => 'SOLID Conversations', 'subs' => array( 'Video Interviews', 'Podcast Episodes', 'Interview Transcripts' ) ),
 	);
