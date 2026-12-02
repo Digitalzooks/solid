@@ -33,7 +33,7 @@
   var sub = d.getElementById('subscribe');
   if (sub) {
     var subLast;
-    var subOpen = function () { subLast = d.activeElement; var m = d.getElementById('menu'); if (m) m.setAttribute('aria-hidden', 'true'); sub.setAttribute('aria-hidden', 'false'); html.classList.add('has-overlay'); setTimeout(function () { var i = $('input[type=email], input.ff-el-form-control', sub); i && i.focus(); }, 80); };
+    var subOpen = function () { subLast = d.activeElement; var m = d.getElementById('menu'); if (m) m.setAttribute('aria-hidden', 'true'); sub.setAttribute('aria-hidden', 'false'); html.classList.add('has-overlay'); setTimeout(function () { var i = $('input[type=email], input.ff-el-form-control', sub); i && i.focus(); }, 320); };
     var subClose = function () { if (sub.getAttribute('aria-hidden') === 'true') return; sub.setAttribute('aria-hidden', 'true'); html.classList.remove('has-overlay'); subLast && subLast.focus && subLast.focus(); };
     d.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
