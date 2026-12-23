@@ -99,8 +99,12 @@ abstract class Solid_Widget extends \Elementor\Widget_Base {
 
 	protected function get_stories( $s, $p ) {
 		if ( 'manual' === ( $s[ $p . '_source' ] ?? '' ) ) {
-			$ids = array_filter( array_map( 'intval', (array) ( $s[ $p . '_posts' ] ?? array() ) ) );
-			return $ids ? get_posts( array( 'post__in' => $ids, 'orderby' => 'post__in', 'posts_per_page' => count( $ids ), 'ignore_sticky_posts' => true ) ) : array();
+			$ids   = array_filter( array_map( 'intval', (array) ( $s[ $p . '_posts' ] ?? array() ) ) );
+			$picked = $ids ? get_posts( array( 'post__in' => $ids, 'orderby' => 'post__in', 'posts_per_page' => count( $ids ), 'ignore_sticky_posts' => true ) ) : array();
+			if ( $picked ) {
+				return $picked;
+			}
+			// Every chosen story has been deleted or unpublished: show the latest ones instead of an empty block.
 		}
 		$args = array(
 			'posts_per_page'      => max( 1, (int) ( $s[ $p . '_count' ] ?? 4 ) ),

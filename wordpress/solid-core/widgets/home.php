@@ -84,9 +84,13 @@ class Solid_W_Trending extends Solid_Widget {
 	}
 
 	protected function render() {
-		$s = $this->get_settings_for_display();
+		$s     = $this->get_settings_for_display();
+		$posts = $this->get_stories( $s, 'stories' );
+		if ( ! $posts ) {
+			return; // No stories yet: leave the block off the page.
+		}
 		echo '<section class="trend"><div class="wrap trend__in"><div class="trend__h"><h2>' . solid_e( $s['heading'] ) . '</h2><p>' . solid_e( $s['text'] ) . '</p></div>' . "\n" . '<ol class="trend__l">';
-		foreach ( $this->get_stories( $s, 'stories' ) as $i => $p ) {
+		foreach ( $posts as $i => $p ) {
 			$sec = solid_post_section( $p );
 			echo '<li><span class="trend__n">' . ( $i + 1 ) . '</span><div><a class="kicker" href="' . esc_url( get_term_link( $sec ) ) . '">' . solid_e( $sec->name ) . '</a><h3><a href="' . esc_url( get_permalink( $p ) ) . '">' . solid_e( get_the_title( $p ) ) . '</a></h3></div></li>';
 		}
@@ -110,6 +114,9 @@ class Solid_W_Spotlight extends Solid_Widget {
 	protected function render() {
 		$s     = $this->get_settings_for_display();
 		$posts = $this->get_stories( $s, 'stories' );
+		if ( ! $posts ) {
+			return; // No stories in this section yet: leave the block off the page.
+		}
 		$lead  = array_shift( $posts );
 		echo '<section class="wrap blk" data-reveal>' . $this->head( $s ) . "\n"; // phpcs:ignore
 		echo '<div class="biz"><div class="biz__lead">' . ( $lead ? solid_card( $lead, 'wide' ) : '' ) . '</div><div class="biz__list">'; // phpcs:ignore
@@ -164,6 +171,9 @@ class Solid_W_Edit extends Solid_Widget {
 	protected function render() {
 		$s     = $this->get_settings_for_display();
 		$posts = $this->get_stories( $s, 'stories' );
+		if ( ! $posts ) {
+			return; // No stories in this section yet: leave the block off the page.
+		}
 		$lead  = array_shift( $posts );
 		echo '<section class="wrap blk" data-reveal>' . $this->head( $s ) . "\n"; // phpcs:ignore
 		echo '<div class="edit">' . ( $lead ? solid_card( $lead, 'over' ) : '' ) . '<div class="edit__g">'; // phpcs:ignore
