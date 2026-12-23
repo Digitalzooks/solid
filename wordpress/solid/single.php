@@ -25,7 +25,7 @@ while ( have_posts() ) :
 	?>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <article class="art">
-<header class="art__head"><div class="art__headin"><p class="crumb"><a href="<?php echo esc_url( get_term_link( $sec ) ); ?>"><?php echo solid_e( $sec->name ); ?></a><span>/</span><?php echo solid_e( $sub ? $sub->name : '' ); ?></p>
+<header class="art__head"><div class="art__headin"><p class="crumb"><a href="<?php echo esc_url( get_term_link( $sec ) ); ?>"><?php echo solid_e( $sec->name ); ?></a><?php echo $sub && $sub->parent ? '<span>/</span>' . solid_e( $sub->name ) : ''; // phpcs:ignore ?></p>
 <h1 class="art__t"><?php echo solid_e( get_the_title() ); ?></h1><p class="art__dek"><?php echo solid_e( solid_dek( $p ) ); ?></p>
 <div class="byline"><span class="byline__av"><?php echo solid_img( $wimg, 'thumbnail', '' ); // phpcs:ignore ?></span><div class="byline__who"><?php echo $wurl ? '<a href="' . esc_url( $wurl ) . '">By ' . solid_e( $wname ) . '</a>' : '<span>By ' . solid_e( $wname ) . '</span>'; // phpcs:ignore ?><span><?php echo solid_e( $wrole ? $wrole . ' · ' : '' ) . esc_html( get_the_date( 'j M Y' ) ) . ' · ' . (int) solid_mins( $p ); ?> min read</span></div><?php echo $share; // phpcs:ignore ?></div></div></header>
 <figure class="art__fig"><?php echo solid_thumb( $p, 'solid-hero', '', true ); // phpcs:ignore ?><figcaption><?php echo solid_e( $caption ? $caption : 'Photograph for SOLID' ); ?></figcaption></figure>
