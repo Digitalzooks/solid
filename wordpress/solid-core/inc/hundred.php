@@ -1,9 +1,50 @@
 <?php
 /**
- * The SOLID 100: a ranked list of the most-searched men right now.
- * Editors paste the list on one admin screen; the SOLID 100 page and the homepage block read it from there.
+ * The SOLID 100 is published as a story in the "SOLID Men 100" category.
+ * The SOLID 100 page (menu, header and footer links) opens the latest of those stories,
+ * and the homepage SOLID 100 block shows its featured image and links to it.
+ *
+ * The older pasted-list tools below are kept for the SOLID 100 page fallback but no longer
+ * appear in the admin menu.
  */
 defined( 'ABSPATH' ) || exit;
+
+/** Category for SOLID 100 stories. */
+function solid_100_category() {
+	return get_category_by_slug( 'solid-men-100' );
+}
+
+/** The latest published SOLID 100 story, or null. */
+function solid_100_latest() {
+	static $post = false;
+	if ( false === $post ) {
+		$cat  = solid_100_category();
+		$got  = $cat ? get_posts(
+			array(
+				'cat'                 => $cat->term_id,
+				'numberposts'         => 1,
+				'post_status'         => 'publish',
+				'ignore_sticky_posts' => true,
+			)
+		) : array();
+		$post = $got ? $got[0] : null;
+	}
+	return $post;
+}
+
+/** The SOLID 100 page always opens the latest SOLID 100 story (temporary redirect, so it follows each new edition). */
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_page( 'the-solid-100' ) ) {
+			$p = solid_100_latest();
+			if ( $p ) {
+				wp_safe_redirect( get_permalink( $p ), 302 );
+				exit;
+			}
+		}
+	}
+);
 
 /** Saved list: array( 'text' => raw pasted lines, 'updated' => label such as "December 2026" ). */
 function solid_100_data() {
@@ -263,12 +304,7 @@ add_action(
 
 /* ───────── Admin screen ───────── */
 
-add_action(
-	'admin_menu',
-	function () {
-		add_menu_page( 'The SOLID 100', 'SOLID 100', 'edit_others_posts', 'solid-100', 'solid_100_screen', 'dashicons-chart-line', 21 );
-	}
-);
+// The list screen is no longer in the admin menu: the SOLID 100 is now a story in the SOLID Men 100 category.
 
 function solid_100_screen() {
 	if ( isset( $_POST['solid_100_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['solid_100_nonce'] ), 'solid_100' ) && current_user_can( 'edit_others_posts' ) ) {

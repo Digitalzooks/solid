@@ -272,17 +272,23 @@ class Solid_W_Hundred extends Solid_Widget {
 		$this->text( 'heading', 'Heading (use <i>…</i> for italics)', 'The SOLID <i>100</i>' );
 		$this->text( 'text', 'Text', 'The hundred men everyone is talking about right now.', 'TEXTAREA' );
 		$this->text( 'button', 'Button text', 'See the full list' );
-		$this->link_control( 'link', 'Button link', '/the-solid-100/' );
+		$this->link_control( 'link', 'Button link (used only until there is a SOLID Men 100 story)', '/the-solid-100/' );
+		$this->add_control( 'note', array( 'type' => Controls_Manager::RAW_HTML, 'raw' => 'The image and button use the latest story in the <b>SOLID Men 100</b> category.' ) );
 		$this->add_control( 'count', array( 'label' => 'Names to show (from the top of the list)', 'type' => Controls_Manager::NUMBER, 'default' => 10, 'min' => 1, 'max' => 20 ) );
 		$this->end_controls_section();
 	}
 
 	protected function render() {
 		$s = $this->get_settings_for_display();
+		$post = function_exists( 'solid_100_latest' ) ? solid_100_latest() : null;
+		$url  = $post ? get_permalink( $post ) : self::url( $s['link'] );
 		$rows = function_exists( 'solid_100_rows' ) ? array_slice( solid_100_rows(), 0, max( 1, (int) $s['count'] ) ) : array();
 		$upd  = function_exists( 'solid_100_data' ) ? solid_100_data()['updated'] : '';
-		echo '<section class="s100"><div class="wrap s100__in"><div class="s100__copy" data-reveal><p class="kicker">' . solid_e( $s['kicker'] ) . '</p><h2 class="s100__t">' . self::rich( $s['heading'] ) . '</h2><p>' . solid_e( $s['text'] ) . '</p><a class="btn" href="' . esc_url( self::url( $s['link'] ) ) . '">' . solid_e( $s['button'] ) . ' ' . solid_icon( 'arrow' ) . '</a></div>' . "\n"; // phpcs:ignore
-		if ( $rows ) {
+		echo '<section class="s100"><div class="wrap s100__in"><div class="s100__copy" data-reveal><p class="kicker">' . solid_e( $s['kicker'] ) . '</p><h2 class="s100__t">' . self::rich( $s['heading'] ) . '</h2><p>' . solid_e( $s['text'] ) . '</p><a class="btn" href="' . esc_url( $url ) . '">' . solid_e( $s['button'] ) . ' ' . solid_icon( 'arrow' ) . '</a></div>' . "\n"; // phpcs:ignore
+		if ( $post && has_post_thumbnail( $post ) ) {
+			// The latest SOLID 100 story's featured image (the collage), linking to the story.
+			echo '<a class="s100__img" href="' . esc_url( $url ) . '" data-reveal>' . solid_thumb( $post, 'solid-hero', get_the_title( $post ) ) . '</a>'; // phpcs:ignore
+		} elseif ( $rows ) {
 			echo '<div class="s100__top"><p class="s100__label">Top ' . count( $rows ) . ( $upd ? ' · ' . solid_e( $upd ) : '' ) . '</p><ol class="s100__list">'; // phpcs:ignore
 			foreach ( $rows as $i => $r ) {
 				echo '<li><span>' . sprintf( '%02d', $i + 1 ) . '</span><div><b>' . solid_e( $r['name'] ) . '</b>' . ( $r['who'] ? '<small>' . solid_e( $r['who'] ) . '</small>' : '' ) . '</div></li>'; // phpcs:ignore

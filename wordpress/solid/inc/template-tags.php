@@ -429,6 +429,9 @@ function solid_current() {
 		return $t ? $t->slug : '';
 	}
 	if ( is_singular( 'post' ) ) {
+		if ( has_category( 'solid-men-100', get_queried_object() ) ) {
+			return 'the-solid-100';
+		}
 		$s = solid_post_section( get_queried_object() );
 		return $s ? $s->slug : '';
 	}

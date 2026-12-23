@@ -690,3 +690,8 @@ body[class*="elementor-kit-"]{--widgets-spacing:0px 0px;--widgets-spacing-row:0p
 .prose li::marker{color:var(--red)}
 .prose h3{font-size:clamp(19px,1.6vw,22px);margin-top:1.6em}
 .prose h2+*,.prose h3+*{margin-top:.7em}
+
+/* Homepage SOLID 100: the latest SOLID 100 story's collage on the right */
+.s100__img{display:block;overflow:hidden;background:#7d0a1c;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.s100__img img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.s100__img:hover img{transform:scale(1.02)}
