@@ -695,3 +695,7 @@ body[class*="elementor-kit-"]{--widgets-spacing:0px 0px;--widgets-spacing-row:0p
 .s100__img{display:block;overflow:hidden;background:#7d0a1c;box-shadow:0 24px 60px rgba(0,0,0,.28)}
 .s100__img img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .s100__img:hover img{transform:scale(1.02)}
+
+/* Section columns: when some sections have no stories yet, the rest share the width */
+@media (min-width:1021px){.growth__g--1{grid-template-columns:minmax(0,1fr)}.growth__g--2{grid-template-columns:repeat(2,minmax(0,1fr))}.growth__g--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:821px){.tri--1{grid-template-columns:minmax(0,1fr)}.tri--2{grid-template-columns:repeat(2,minmax(0,1fr))}}

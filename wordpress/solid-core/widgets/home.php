@@ -199,14 +199,20 @@ class Solid_W_Growth extends Solid_Widget {
 	}
 
 	protected function render() {
-		$s = $this->get_settings_for_display();
-		echo '<section class="growth"><div class="wrap" data-reveal>' . solid_sec_head( self::rich( $s['heading'] ), '', '', self::rich( $s['kicker'] ) ) . "\n" . '<div class="growth__g">'; // phpcs:ignore
+		$s    = $this->get_settings_for_display();
+		$cols = array();
 		foreach ( (array) $s['sections'] as $slug ) {
 			$sec  = solid_section_by_slug( $slug );
 			$list = $sec ? solid_latest( array( 'cat' => $sec->term_id, 'posts_per_page' => 3 ) ) : array();
-			if ( ! $list ) {
-				continue;
+			if ( $list ) {
+				$cols[] = array( $sec, $list );
 			}
+		}
+		if ( ! $cols ) {
+			return; // None of these sections has a story yet: leave the block off the page.
+		}
+		echo '<section class="growth"><div class="wrap" data-reveal>' . solid_sec_head( self::rich( $s['heading'] ), '', '', self::rich( $s['kicker'] ) ) . "\n" . '<div class="growth__g growth__g--' . count( $cols ) . '">'; // phpcs:ignore
+		foreach ( $cols as list( $sec, $list ) ) {
 			echo '<div class="gcol"><a class="gcol__h" href="' . esc_url( get_term_link( $sec ) ) . '"><span>' . solid_e( $sec->name ) . '</span>' . solid_icon( 'arrow' ) . '</a>' . solid_card( $list[0], 'std' ) . '<ul class="gcol__l">'; // phpcs:ignore
 			foreach ( array_slice( $list, 1 ) as $p ) {
 				echo '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . solid_e( get_the_title( $p ) ) . '</a></li>';
@@ -326,15 +332,22 @@ class Solid_W_Trio extends Solid_Widget {
 	}
 
 	protected function render() {
-		$s = $this->get_settings_for_display();
-		echo '<section class="wrap blk tri" data-reveal>';
+		$s    = $this->get_settings_for_display();
+		$cols = array();
 		foreach ( (array) $s['sections'] as $slug ) {
-			$sec = solid_section_by_slug( $slug );
-			if ( ! $sec ) {
-				continue;
+			$sec  = solid_section_by_slug( $slug );
+			$list = $sec ? solid_latest( array( 'cat' => $sec->term_id, 'posts_per_page' => (int) $s['count'] ) ) : array();
+			if ( $list ) {
+				$cols[] = array( $sec, $list ); // Sections with no stories yet are left out.
 			}
+		}
+		if ( ! $cols ) {
+			return;
+		}
+		echo '<section class="wrap blk tri tri--' . count( $cols ) . '" data-reveal>';
+		foreach ( $cols as list( $sec, $list ) ) {
 			echo '<div class="tri__c"><a class="gcol__h" href="' . esc_url( get_term_link( $sec ) ) . '"><span>' . solid_e( $sec->name ) . '</span>' . solid_icon( 'arrow' ) . '</a>'; // phpcs:ignore
-			foreach ( solid_latest( array( 'cat' => $sec->term_id, 'posts_per_page' => (int) $s['count'] ) ) as $p ) {
+			foreach ( $list as $p ) {
 				echo solid_card( $p, 'row', array( 'meta' => false ) ); // phpcs:ignore
 			}
 			echo '</div>';
