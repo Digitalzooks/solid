@@ -169,7 +169,7 @@ add_action(
 			array( 'Drafts and pending', (int) $posts->draft + (int) $posts->pending, admin_url( 'edit.php?post_status=draft' ) ),
 			array( 'Writers', (int) $writers->publish, admin_url( 'edit.php?post_type=solid_writer' ) ),
 			array( 'Conversations', (int) $conv->publish, admin_url( 'edit.php?post_type=solid_conversation' ) ),
-			array( 'SOLID 100 stories', ( $c = get_category_by_slug( 'solid-men-100' ) ) ? (int) $c->count : 0, admin_url( 'edit.php?category_name=solid-men-100' ) ),
+			array( 'SOLID 100 stories', ( $c = get_category_by_slug( 'solid-100' ) ) ? (int) $c->count : 0, admin_url( 'edit.php?category_name=solid-100' ) ),
 		);
 
 		$actions = array(

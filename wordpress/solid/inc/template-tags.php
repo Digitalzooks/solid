@@ -94,6 +94,8 @@ function solid_sections() {
 			)
 		);
 		$list  = is_wp_error( $terms ) ? array() : $terms;
+		// The Solid 100 category has its own menu link (The SOLID 100), so it is not listed as a section.
+		$list = array_values( array_filter( $list, fn( $t ) => 'solid-100' !== $t->slug ) );
 		usort( $list, 'solid_term_order_cmp' );
 	}
 	return $list;
@@ -426,10 +428,10 @@ function solid_current() {
 		while ( $t && $t->parent ) {
 			$t = get_term( $t->parent, 'category' );
 		}
-		return $t ? $t->slug : '';
+		return $t ? ( 'solid-100' === $t->slug ? 'the-solid-100' : $t->slug ) : '';
 	}
 	if ( is_singular( 'post' ) ) {
-		if ( has_category( 'solid-men-100', get_queried_object() ) ) {
+		if ( has_category( 'solid-100', get_queried_object() ) ) {
 			return 'the-solid-100';
 		}
 		$s = solid_post_section( get_queried_object() );

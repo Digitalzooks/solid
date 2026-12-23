@@ -1,6 +1,6 @@
 <?php
 /**
- * The SOLID 100 is published as a story in the "SOLID Men 100" category.
+ * The SOLID 100 is published as a story in the "The Solid 100" category (slug solid-100).
  * The SOLID 100 page (menu, header and footer links) opens the latest of those stories,
  * and the homepage SOLID 100 block shows its featured image and links to it.
  *
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** Category for SOLID 100 stories. */
 function solid_100_category() {
-	return get_category_by_slug( 'solid-men-100' );
+	return get_category_by_slug( 'solid-100' );
 }
 
 /** The latest published SOLID 100 story, or null. */
@@ -304,7 +304,7 @@ add_action(
 
 /* ───────── Admin screen ───────── */
 
-// The list screen is no longer in the admin menu: the SOLID 100 is now a story in the SOLID Men 100 category.
+// The list screen is no longer in the admin menu: the SOLID 100 is now a story in The Solid 100 category.
 
 function solid_100_screen() {
 	if ( isset( $_POST['solid_100_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['solid_100_nonce'] ), 'solid_100' ) && current_user_can( 'edit_others_posts' ) ) {

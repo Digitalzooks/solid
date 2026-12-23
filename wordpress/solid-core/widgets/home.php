@@ -272,8 +272,8 @@ class Solid_W_Hundred extends Solid_Widget {
 		$this->text( 'heading', 'Heading (use <i>…</i> for italics)', 'The SOLID <i>100</i>' );
 		$this->text( 'text', 'Text', 'The hundred men everyone is talking about right now.', 'TEXTAREA' );
 		$this->text( 'button', 'Button text', 'See the full list' );
-		$this->link_control( 'link', 'Button link (used only until there is a SOLID Men 100 story)', '/the-solid-100/' );
-		$this->add_control( 'note', array( 'type' => Controls_Manager::RAW_HTML, 'raw' => 'The image and button use the latest story in the <b>SOLID Men 100</b> category.' ) );
+		$this->link_control( 'link', 'Button link (used only until there is a story in The Solid 100)', '/the-solid-100/' );
+		$this->add_control( 'note', array( 'type' => Controls_Manager::RAW_HTML, 'raw' => 'The image and button use the latest story in the <b>The Solid 100</b> category.' ) );
 		$this->add_control( 'count', array( 'label' => 'Names to show (from the top of the list)', 'type' => Controls_Manager::NUMBER, 'default' => 10, 'min' => 1, 'max' => 20 ) );
 		$this->end_controls_section();
 	}
