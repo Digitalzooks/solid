@@ -35,7 +35,8 @@ class Solid_W_Cover extends Solid_Widget {
 		$cover = ! empty( $s['post'] ) ? get_post( (int) $s['post'] ) : null;
 		if ( ! $cover ) {
 			$cs    = get_term_by( 'slug', 'cover-stories', 'category' );
-			$cover = solid_latest( $cs ? array( 'cat' => $cs->term_id, 'posts_per_page' => 1 ) : array( 'posts_per_page' => 1 ) )[0] ?? null;
+			// No cover story chosen and no Cover Stories category: show nothing rather than an unrelated story under the sample headline.
+			$cover = $cs ? ( solid_latest( array( 'cat' => $cs->term_id, 'posts_per_page' => 1 ) )[0] ?? null ) : null;
 		}
 		if ( ! $cover ) {
 			return;
