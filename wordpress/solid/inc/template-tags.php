@@ -466,6 +466,7 @@ function solid_menu_panel() {
 	foreach ( solid_sections() as $s ) {
 		$h .= $item( $s->name, get_term_link( $s ) );
 	}
+	$h .= $item( 'The SOLID 100', solid_page_url( 'the-solid-100' ) );
 	$h .= $item( 'About SOLID', solid_page_url( 'about' ) ) . '</div>' . "\n"
 		. '<div class="menu__sub"><p class="kicker">Free newsletter</p><p class="menu__sub-t">The SOLID Brief</p><p class="menu__sub-d">The week’s sharpest stories on business, money and living well, in your inbox every Sunday morning.</p><a class="btn btn--red" href="' . esc_url( $nl ) . '">Get the newsletter</a><small>Free. No spam. Unsubscribe at any time.</small></div>' . "\n"
 		. '</div></div>';
